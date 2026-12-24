@@ -6,7 +6,7 @@
     <description>[[@feed_description]]</description>
 		<language>en</language>
     <image>
-      <url>https://inessential.com/images/rss-image-144.png</url>
+      <url>https://inessential.com/images/rss-image4-144.png</url>
       <title>[[@site_name]]</title>
       <link>[[@site_url]]</link>
       <width>144</width>
