@@ -15,8 +15,8 @@
 	--footer-text: rgba(255, 255, 255, 0.65);
 	--footer-link: rgba(255, 255, 255, 0.85);
 	--footer-link-hover: #fff;
-	--body-background: #f5f4f2;
-	--content-background: #f5f4f2;
+	--body-background: #f8f8f8;
+	--content-background: #f8f8f8;
 	--content-width: 600px;
 	--heading-color: rgba(0, 0, 0, 0.85);
 	--blockquote-border: #c2c2c1;
@@ -32,7 +32,7 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--text-color: rgba(255, 255, 255, 0.75);
+		--text-color: rgba(255, 255, 255, 0.82);
 		--body-background: #141a20;
 		--content-background: #1a2028;
 		--link-color: hsl(var(--hue), 90%, 70%);
@@ -45,7 +45,7 @@
 		--footer-text: rgba(255, 255, 255, 0.6);
 		--footer-link: rgba(255, 255, 255, 0.82);
 		--footer-link-hover: #fff;
-		--heading-color: rgba(255, 255, 255, 0.85);
+		--heading-color: rgba(255, 255, 255, 0.9);
 		--blockquote-border: #4a525b;
 		--blockquote-color: rgba(255, 255, 255, 0.65);
 	}
