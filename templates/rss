@@ -5,6 +5,13 @@
     <link>[[@site_url]]</link>
     <description>[[@feed_description]]</description>
 		<language>en</language>
+    <image>
+      <url>https://inessential.com/images/rss-image-144.png</url>
+      <title>[[@site_name]]</title>
+      <link>[[@site_url]]</link>
+      <width>144</width>
+      <height>144</height>
+    </image>
 	
 [[@items]]
     
