@@ -24,7 +24,7 @@
 
 	/* ui-serif is New York on Apple platforms. Georgia is the fallback elsewhere. */
 	--body-font: ui-serif, 'New York', Georgia, 'Times New Roman', serif;
-	/* Header, datelines, and footer */
+	/* Header, headings, datelines, and footer */
 	--ui-font: system-ui, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
@@ -61,6 +61,11 @@ body {
 	line-height: 1.65;
 	color: var(--text-color);
 	background-color: var(--body-background);
+	/* With #content-background’s flex-grow, keeps the footer at the bottom of the window on short pages. */
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
 }
 
 img {
@@ -121,6 +126,7 @@ header .tagline {
 /* Content area */
 
 #content-background {
+	flex-grow: 1;
 	background-color: var(--content-background);
 }
 
@@ -136,8 +142,9 @@ main {
 /* Headings */
 
 h1, h2, h3, h4 {
-	font-family: var(--body-font);
+	font-family: var(--ui-font);
 	color: var(--heading-color);
+	letter-spacing: -0.01em;
 	line-height: 1.2em;
 	text-wrap: balance;
 }
@@ -151,7 +158,7 @@ h1, h2, h3, h4 {
 	margin: 0 0 22px 0;
 	font-size: 30px;
 	font-weight: bold;
-	letter-spacing: -0.01em;
+	letter-spacing: -0.02em;
 }
 .post h1 a {
 	color: var(--heading-color);
@@ -165,7 +172,7 @@ h1, h2, h3, h4 {
 	color: var(--heading-color);
 }
 .post h3 {
-	font-size: 20px;
+	font-size: 19px;
 	margin-top: 1.5em;
 	margin-bottom: 0.5em;
 }
@@ -238,25 +245,29 @@ main:has(> .page) {
 .page h1 {
 	font-size: 34px;
 	font-weight: bold;
+	letter-spacing: -0.02em;
 	margin: 0 0 24px 0;
 }
 .page h2 {
-	font-size: 22px;
+	font-size: 21px;
 	font-weight: bold;
-	margin: 48px 0 16px 0;
+	margin: 48px 0 10px 0;
+}
+.page h1 + h2 {
+	margin-top: 32px;
 }
 .page h3 {
-	font-size: 20px;
+	font-size: 19px;
 	font-weight: bold;
-	margin: 32px 0 12px 0;
+	margin: 32px 0 10px 0;
 }
 .page h4 {
-	font-size: 18px;
+	font-size: 17px;
 	font-weight: bold;
 	margin: 28px 0 10px 0;
 }
 .page p {
-	margin: 0 0 20px 0;
+	margin: 0 0 18px 0;
 }
 
 .page p:last-child {
