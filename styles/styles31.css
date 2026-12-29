@@ -1,0 +1,432 @@
+:root {
+	color-scheme: light dark;
+
+	/* The header and links share one hue at several lightnesses.
+	   Change --hue to reshade them together. */
+	--hue: 220;
+	--text-color: rgba(0, 0, 0, 0.82);
+	--link-color: hsl(var(--hue), 62%, 46%);
+	--link-visited: #7a4f98;
+	--header-background: hsl(var(--hue), 50%, 47%);
+	--header-color: rgba(255, 255, 255, 0.92);
+	--tagline-color: rgba(255, 255, 255, 0.83);
+	--navbar-background: hsl(var(--hue), 42%, 31%);
+	--navbar-link: rgba(255, 255, 255, 0.92);
+	--navbar-link-hover: #fff;
+	--dateline-color: rgba(0, 0, 0, 0.48);
+	--separator-color: #e6e6e4;
+	--highlight-shadow: #fff;
+	--footer-background: hsl(var(--hue), 32%, 26%);
+	--footer-text: rgba(255, 255, 255, 0.65);
+	--footer-link: rgba(255, 255, 255, 0.85);
+	--footer-link-hover: #fff;
+	--arrow-back: #dc93e6;
+	--arrow-middle: #b5a2ef;
+	--arrow-front: #8db0f7;
+	--body-background: #f8f8f8;
+	--content-background: #f8f8f8;
+	--content-width: 600px;
+	--heading-color: var(--text-color);
+	--blockquote-border: #c2c2c1;
+	--blockquote-color: rgba(0, 0, 0, 0.68);
+
+	/* ui-serif is New York on Apple platforms. Georgia is the fallback elsewhere. */
+	--body-font: ui-serif, 'New York', Georgia, 'Times New Roman', serif;
+	/* Tagline, datelines, and footer */
+	--ui-font: system-ui, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* Dark mode */
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--text-color: rgba(255, 255, 255, 0.82);
+		--body-background: #141a20;
+		--content-background: #1a2028;
+		--link-color: hsl(var(--hue), 90%, 70%);
+		--link-visited: #cca0ea;
+		--header-background: hsl(var(--hue), 32%, 26%);
+		--header-color: rgba(255, 255, 255, 0.92);
+		--tagline-color: rgba(255, 255, 255, 0.62);
+		--navbar-background: hsl(var(--hue), 34%, 18%);
+		--dateline-color: rgba(255, 255, 255, 0.47);
+		--separator-color: #2d3540;
+		--highlight-shadow: transparent;
+		--footer-background: hsl(var(--hue), 32%, 15%);
+		--footer-text: rgba(255, 255, 255, 0.6);
+		--footer-link: rgba(255, 255, 255, 0.82);
+		--footer-link-hover: #fff;
+		--blockquote-border: #4a525b;
+		--blockquote-color: rgba(255, 255, 255, 0.65);
+	}
+}
+
+/* Base */
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: var(--body-font);
+	font-size: 1.15em;
+	line-height: 1.65;
+	color: var(--text-color);
+	background-color: var(--body-background);
+	/* With #content-background’s flex-grow, keeps the footer at the bottom of the window on short pages. */
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: var(--link-color);
+	text-decoration-thickness: 1px;
+	text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+	text-underline-offset: 4px;
+}
+a:visited {
+	color: var(--link-visited);
+}
+
+/* Header */
+
+#header-background {
+	background-color: var(--header-background);
+}
+header {
+	font-family: var(--ui-font);
+	padding: 34px 2px 22px 2px;
+	max-width: var(--content-width);
+	margin: 0 auto;
+	display: flex;
+	justify-content: flex-start;
+	align-items: baseline;
+	gap: 14px;
+}
+header .biglink {
+	margin: 0;
+	font-family: var(--body-font);
+	font-size: 60px;
+	font-weight: normal;
+	letter-spacing: -0.01em;
+	line-height: 1.1;
+}
+header .biglink a {
+	color: var(--header-color);
+	text-decoration: none;
+}
+header .biglink a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 7px;
+	color: #fff;
+}
+header .biglink a:visited {
+	color: var(--header-color);
+}
+header .tagline {
+	margin: 0;
+	font-size: 17px;
+	color: var(--tagline-color);
+}
+
+/* Navbar */
+
+#navbar-background {
+	background-color: var(--navbar-background);
+}
+nav {
+	font-family: var(--ui-font);
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.4;
+	padding: 7px 2px 8px 2px;
+	max-width: var(--content-width);
+	margin: 0 auto;
+	display: flex;
+	justify-content: flex-end;
+	gap: 22px;
+}
+nav a {
+	color: var(--navbar-link);
+	text-decoration: none;
+	white-space: nowrap;
+}
+nav a:visited {
+	color: var(--navbar-link);
+}
+nav a:hover {
+	color: var(--navbar-link-hover);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+}
+
+/* Content area */
+
+#content-background {
+	flex-grow: 1;
+	background-color: var(--content-background);
+}
+
+/* Main content */
+
+main {
+	max-width: var(--content-width);
+	margin: 0 auto;
+	padding-top: 56px;
+	padding-bottom: 72px;
+}
+
+/* Headings */
+
+h1, h2, h3, h4 {
+	font-family: var(--body-font);
+	font-weight: 600;
+	color: var(--heading-color);
+	letter-spacing: -0.01em;
+	line-height: 1.2em;
+	text-wrap: balance;
+}
+
+/* Blog posts */
+
+.post {
+	margin-bottom: 72px;
+}
+.post h1 {
+	margin: 0 0 22px 0;
+	font-size: 32px;
+	font-weight: 500;
+}
+.post h1 a {
+	color: var(--heading-color);
+	text-decoration: none;
+}
+.post h1 a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+}
+.post h1 a:visited {
+	color: var(--heading-color);
+}
+.post h3 {
+	font-size: 20px;
+	margin-top: 1.5em;
+	margin-bottom: 0.5em;
+}
+.postBody {
+	margin: 0;
+	overflow-wrap: break-word;
+}
+.postBody p {
+	margin: 0 0 18px 0;
+}
+.postDateline {
+	font-family: var(--ui-font);
+	font-size: 17px;
+	font-weight: 500;
+	font-variant-caps: all-small-caps;
+	letter-spacing: 0.05em;
+	line-height: 1.4;
+	color: var(--dateline-color);
+	padding-bottom: 6px;
+	border-bottom: 1px solid var(--separator-color);
+	box-shadow: 0 1px 0 var(--highlight-shadow);
+	margin-bottom: 14px;
+}
+.postDateline a {
+	color: var(--dateline-color);
+	text-decoration: none;
+}
+.postDateline a:visited {
+	color: var(--dateline-color);
+}
+.postDateline a:hover {
+	text-decoration: underline;
+}
+
+/* Quotes and code */
+
+blockquote {
+	color: var(--blockquote-color);
+	border-left: 3px solid var(--blockquote-border);
+	padding-left: 18px;
+	margin-left: 0;
+	font-style: normal;
+}
+
+code, pre {
+	font-family: ui-monospace, "SF Mono", Menlo, "Courier", monospace;
+	font-size: 15px;
+	white-space: pre-wrap;
+}
+
+/* Archive link */
+
+#archiveLink a {
+	font-family: var(--ui-font);
+	font-size: 17px;
+	font-weight: bold;
+}
+
+/* Centered images (used on post pages) */
+
+.centeredImage {
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Standalone pages — not blog posts, so .post rules don't reach them */
+
+/* A page opens with a big title rather than a small dateline,
+   so it needs less space above than the blog does. */
+main:has(> .page) {
+	padding-top: 44px;
+}
+
+.page h1 {
+	font-size: 36px;
+	font-weight: 500;
+	margin: 0 0 24px 0;
+}
+.page h2 {
+	font-size: 22px;
+	margin: 48px 0 10px 0;
+}
+.page h1 + h2 {
+	margin-top: 32px;
+}
+.page h3 {
+	font-size: 20px;
+	margin: 32px 0 10px 0;
+}
+.page h4 {
+	font-size: 18px;
+	margin: 28px 0 10px 0;
+}
+.page p {
+	margin: 0 0 18px 0;
+}
+
+.page p:last-child {
+	margin-bottom: 0;
+}
+
+/* Footer */
+
+#footer-background {
+	background-color: var(--footer-background);
+	/* Page height is often a fraction of a pixel. This covers the sliver of body background that would show at the bottom. */
+	box-shadow: 0 2px 0 var(--footer-background);
+}
+footer {
+	max-width: var(--content-width);
+	margin: 0 auto;
+	font-family: var(--ui-font);
+	padding: 32px 2px 36px 2px;
+	font-size: 15px;
+	color: var(--footer-text);
+}
+footer a {
+	color: var(--footer-link);
+}
+footer a:visited {
+	color: var(--footer-link);
+}
+footer a:hover {
+	color: var(--footer-link-hover);
+}
+footer p {
+	margin: 0;
+	line-height: 1.6;
+}
+.footerSignature {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 20px;
+}
+.footerSignature a {
+	flex: none;
+}
+.footerSignature img {
+	display: block;
+	border-radius: 7px;
+	opacity: 0.9;
+}
+.footerSignature a:hover img {
+	opacity: 1;
+}
+
+/* The arrows are moving right, so they’re redshifted at the back and blueshifted at the front. */
+.arrows span {
+	font-weight: 700;
+	color: var(--arrow-back);
+}
+.arrows span + span {
+	margin-left: -1px;
+	color: var(--arrow-middle);
+}
+.arrows span + span + span {
+	color: var(--arrow-front);
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+	header {
+		padding: 34px 20px 18px 20px;
+	}
+	main {
+		padding: 56px 20px 72px 20px;
+	}
+	nav {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+	footer {
+		padding: 28px 20px 32px 20px;
+	}
+}
+
+@media (max-width: 480px) {
+	header {
+		padding: 22px 20px 14px 20px;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0;
+	}
+	header .biglink {
+		font-size: 44px;
+	}
+	nav {
+		justify-content: flex-start;
+	}
+	main {
+		padding-top: 36px;
+		padding-bottom: 36px;
+	}
+	.post {
+		margin-bottom: 36px;
+	}
+}
+
+/* The narrowest phones: keep the navbar and the tagline on one line each. */
+@media (max-width: 350px) {
+	nav {
+		font-size: 15px;
+		gap: 16px;
+	}
+	.footerSignature {
+		gap: 10px;
+	}
+	.footerSignature p {
+		font-size: 14px;
+	}
+}
